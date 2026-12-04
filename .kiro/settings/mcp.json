@@ -1,0 +1,1 @@
+{"mcpServers":{"filesystem":{"args":["-y","@modelcontextprotocol/server-filesystem","."],"command":"npx","disabled":true,"note":"Kept disabled until kiro-cli is authenticated; enable via Kiro MCP manager when login is complete. No MCP server is required for the app itself to run."}}}

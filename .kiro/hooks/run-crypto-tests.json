@@ -1,0 +1,1 @@
+{"description":"After any file under app/js/ is saved, run the Node crypto smoke test so a broken envelope is caught immediately.","name":"run-crypto-tests-on-save","then":[{"command":"node app/js/crypto.test.mjs","cwd":"."}],"when":{"event":"fileSaved","paths":["app/js/*.js"]}}

@@ -1,0 +1,4 @@
+# Afterlife .gitignore — NOTE: .kiro must NEVER be ignored (Kiroween rules).
+node_modules/
+.DS_Store
+*.log

@@ -1,0 +1,88 @@
+/* Afterlife — candlelight theme. Near-black, warm amber, calm serif headings. */
+:root {
+  --bg: #0d0b09;
+  --surface: #171310;
+  --surface-2: #211a15;
+  --text: #efe6d8;
+  --muted: #a89a86;
+  --amber: #e8a33d;
+  --amber-dim: #b97f27;
+  --line: #33291f;
+  --danger: #c65b4e;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.site-head { max-width: 720px; margin: 0 auto; padding: 2rem 1rem 0; }
+.brand {
+  font: 700 1.5rem Georgia, "Times New Roman", serif;
+  color: var(--amber); text-decoration: none; letter-spacing: .02em;
+}
+.site-sub { color: var(--muted); margin: .25rem 0 0; }
+main { max-width: 720px; margin: 0 auto; padding: 1rem 1rem 3rem; }
+footer { max-width: 720px; margin: 0 auto; padding: 0 1rem 2rem; color: var(--muted); font-size: .85rem; }
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.25; }
+h1 { font-size: 2rem; margin: .5rem 0 1rem; }
+h2 { font-size: 1.3rem; margin: 2rem 0 .5rem; }
+.hero .flame { font-size: 2.5rem; margin: 1rem 0 0; }
+.tagline { font: italic 1.25rem Georgia, serif; color: var(--amber); }
+.promises { padding-left: 1.25rem; }
+.promises li { margin: .35rem 0; }
+.honest {
+  background: var(--surface); border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  padding: 1rem; border-radius: var(--radius);
+}
+.warn {
+  background: #2a1712; border: 1px solid var(--danger);
+  padding: .75rem 1rem; border-radius: var(--radius);
+}
+.muted { color: var(--muted); }
+.error { color: var(--danger); min-height: 1.2em; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.25rem 0; }
+button {
+  font: inherit; cursor: pointer; color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: .6rem 1.1rem;
+}
+button:hover { border-color: var(--amber-dim); }
+button.primary { background: var(--amber); color: #1a1206; border-color: var(--amber); font-weight: 600; }
+button.primary:hover { background: #f0b45a; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+  outline: 2px solid var(--amber); outline-offset: 2px;
+}
+form label { display: block; margin: 1rem 0; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: .35rem; padding: .6rem .75rem;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: var(--radius); font: inherit;
+}
+.meter { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.meter span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .2s; }
+.meter-label { color: var(--muted); font-size: .85rem; min-height: 1.2em; }
+.list-head { display: flex; justify-content: space-between; align-items: center; }
+.list ul { list-style: none; padding: 0; }
+.list li {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: .9rem 1rem; margin: .6rem 0;
+}
+.row-actions { display: block; margin-top: .5rem; }
+.row-actions button { padding: .3rem .7rem; font-size: .85rem; margin-right: .4rem; }
+.checkin { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; }
+.checkin.overdue { border-color: var(--danger); }
+.letter { border-top: 1px solid var(--line); margin-top: 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .site-head, footer, .actions, button, .meter, form { display: none !important; }
+  main { max-width: none; }
+  .letter { border: none; }
+  .letter h1, .letter h2, .letter h3 { color: #000; }
+}
