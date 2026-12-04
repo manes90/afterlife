@@ -7,6 +7,7 @@ const view = document.getElementById('view');
 let envelope = null;   // encrypted, from IndexedDB
 let key = null;        // CryptoKey, memory only
 let doc = null;        // decrypted vault document, memory only
+let pendingImport = null; // parsed backup envelope awaiting its passphrase
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -321,20 +322,60 @@ function exportView() {
 async function importBackup(e) {
   const file = e.target.files[0];
   if (!file) return;
+  e.target.value = ''; // allow re-selecting the same file later
   try {
     const parsed = JSON.parse(await file.text());
     if (!parsed.salt || !parsed.verifier || !parsed.vault) throw new Error('not a backup');
-    const pw = prompt('Enter the passphrase for this backup:');
-    if (!pw) return;
-    const k = await unlockEnvelope(parsed, pw);
-    const d = await decryptDoc(k, parsed.vault);
-    envelope = parsed; key = k; doc = d;
-    await saveEnvelope(envelope);
-    go('#/vault');
+    pendingImport = parsed;
+    importView();
   } catch {
     alert('That file could not be opened. Check the file and passphrase.');
     go('#/welcome');
   }
+}
+
+// Passphrase entry for an imported backup: an inline password field,
+// never prompt() (which shows the passphrase in plaintext on screen).
+function importView() {
+  view.innerHTML = `
+    <section>
+      <h1>Import backup</h1>
+      <p>Enter the passphrase for this backup file. It is never shown on screen.</p>
+      <form id="import-form">
+        <label>Passphrase
+          <input type="password" id="pw" autocomplete="current-password" required autofocus>
+        </label>
+        <p class="error" id="err" role="alert"></p>
+        <div class="actions">
+          <button class="primary" type="submit">Import</button>
+          <button type="button" id="cancel">Back</button>
+        </div>
+      </form>
+    </section>`;
+  document.getElementById('cancel').onclick = () => { pendingImport = null; go('#/welcome'); };
+  document.getElementById('import-form').onsubmit = async (ev) => {
+    ev.preventDefault();
+    const err = document.getElementById('err');
+    try {
+      const parsed = pendingImport;
+      if (!parsed) throw new Error('not a backup');
+      const k = await unlockEnvelope(parsed, document.getElementById('pw').value);
+      const d = await decryptDoc(k, parsed.vault);
+      // Validate the decrypted document BEFORE overwriting anything:
+      // a correctly-authenticated but malformed backup must never
+      // silently replace the vault on this device.
+      if (d.version !== 1 || !Array.isArray(d.assets) || !Array.isArray(d.contacts) || !Array.isArray(d.messages)) {
+        throw new Error('invalid backup');
+      }
+      if (envelope && !confirm('This device already has a vault. Importing will replace it. Continue?')) return;
+      envelope = parsed; key = k; doc = d;
+      pendingImport = null;
+      await saveEnvelope(envelope);
+      go('#/vault');
+    } catch {
+      err.textContent = 'That file could not be opened. Check the file and passphrase.';
+    }
+  };
 }
 
 // ---------- router ----------
