@@ -60,6 +60,7 @@ input, select, textarea {
   background: var(--surface); color: var(--text);
   border: 1px solid var(--line); border-radius: var(--radius); font: inherit;
 }
+[hidden] { display: none !important; }
 .meter { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
 .meter span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .2s; }
 .meter-label { color: var(--muted); font-size: .85rem; min-height: 1.2em; }
